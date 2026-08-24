@@ -50,7 +50,10 @@ import {
   RefreshCw,
   BellOff,
   EyeOff,
-  ShieldCheck
+  ShieldCheck,
+  Scale,
+  Lock,
+  Info
 } from "lucide-react";
 import { DetectionOutcomeCard } from "./DetectionOutcomeCard";
 import { toPng } from "html-to-image";
