@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Hidden-by-default print header (visible only during printing) */
+.print-only-header,
+.print-header {
+  display: none !important;
+}
+
+@media print {
+  /* Make print header visible and styled at the top of the generated PDF */
+  .print-only-header,
+  .print-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-bottom: 2px solid #0f172a !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 20px !important;
+    width: 100% !important;
+    font-size: 9pt !important;
+    color: #1e293b !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Set standard A4 page margins */
+  @page {
+    size: A4 portrait;
+    margin: 15mm 12mm 15mm 12mm;
+  }
+
+  /* Reset layout constraints so all scrollable containers display their full height */
+  html,
+  body,
+  #root,
+  .min-h-screen,
+  main,
+  aside,
+  div,
+  section {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    position: static !important;
+    display: block !important;
+    float: none !important;
+  }
+
+  /* Ensure main body is high-contrast light theme */
+  body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide headers, sidebars, interactive copilot drawer, custom upload fields, feedback panels, buttons, and anything with class 'no-print' */
+  header,
+  aside,
+  #report-feedback-section,
+  .no-print,
+  button,
+  form,
+  select,
+  input,
+  iframe,
+  textarea:placeholder-shown {
+    display: none !important;
+  }
+
+  /* Center column / main wrapper reset */
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Clean up report view card */
+  #final-incident-report {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Override dark backgrounds for physical document printing */
+  #final-incident-report,
+  #final-incident-report * {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  /* Headers */
+  h1, h2, h3, h4, h5, h6 {
+    color: #000000 !important;
+    font-weight: 700 !important;
+    page-break-after: avoid;
+    break-after: avoid;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* Style section elements with subtle spacing and clear separation */
+  section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 1.5rem !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding-bottom: 1rem !important;
+  }
+
+  /* Style tables to print perfectly in black-and-white */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 1rem 0 !important;
+    page-break-inside: auto !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  th, td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px 10px !important;
+    font-size: 10pt !important;
+    text-align: left !important;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    font-weight: bold !important;
+    color: #0f172a !important;
+  }
+
+  /* Styled badge elements */
+  span.bg-slate-900,
+  span.bg-slate-950,
+  span.bg-emerald-500\/10,
+  span.bg-red-500\/10,
+  span.bg-amber-500\/10,
+  span.bg-sky-500\/10 {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    padding: 2px 6px !important;
+    font-size: 8.5pt !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+  }
+
+  /* Specific color overrides for severity/verdict text indicators in B&W */
+  .text-emerald-400, .text-emerald-500 {
+    color: #15803d !important; /* Rich green */
+  }
+
+  .text-red-400, .text-red-500 {
+    color: #b91c1c !important; /* Rich red */
+  }
+
+  .text-amber-400, .text-amber-500 {
+    color: #b45309 !important; /* Rich amber */
+  }
+
+  .text-sky-400, .text-sky-500 {
+    color: #0369a1 !important; /* Rich blue */
+  }
+
+  /* Textareas - render full text statically without border overlays or height limits */
+  textarea {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    background-color: #fafafa !important;
+    color: #111111 !important;
+    font-family: monospace !important;
+    white-space: pre-wrap !important;
+  }
+
+  /* List items */
+  ul, ol {
+    margin-left: 1.5rem !important;
+  }
+
+  li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Page break helpers */
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* Fix grid layouts for physical sheets - swap to stacked layout or 100% width blocks */
+  .grid {
+    display: block !important;
+  }
+
+  .grid > div {
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+    display: block !important;
+  }
+
+  /* Re-structure specific layout tables or boxes if they are in horizontal groups */
+  .flex {
+    display: block !important;
+  }
+
+  .flex > div, .flex > span, .flex > p {
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* Keep metadata cards distinct on A4 */
+  .border-slate-800, .border-slate-850 {
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  /* Ensure SVGs and icons render cleanly or are hidden if decorative */
+  svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
